@@ -1,0 +1,27 @@
+import { GoogleGenAI } from '@google/genai';
+
+
+const GEMINI_API_KEY = "AQ.Ab8RN6KEYEKum_wy7SrvfSaPjfbsFMjRxWGBRFMCgNzR56oPWw"
+const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
+
+export const SearchController = {
+    searchwithGemini: async (req, res) => {
+        let query = req.query.query;
+        try{
+            const response = await ai.models.generateContent({
+        model: 'gemini-3.1-flash-lite',
+        contents: `List 5 anime similar to ${query} in JSON format with name and underrated score only.`,
+        config: {
+          responseMimeType: 'application/json',
+        },
+      });
+        let data = JSON.parse(response.text)
+        res.status(200).json(data);
+
+        }catch(error){
+            console.log("Error is:" + error);
+        }
+    }
+}
+
+
