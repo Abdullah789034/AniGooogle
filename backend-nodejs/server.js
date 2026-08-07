@@ -7,6 +7,8 @@ import { connectDB } from './src/db/db.js';
 const router = express.Router();
 import searchRouter from './src/api/routes/searchroute.js';
 import animeRouter from './src/api/routes/animeroute.js';
+import cors from 'cors';
+app.use(cors());
 
 app.use(express.json());
 connectDB();
