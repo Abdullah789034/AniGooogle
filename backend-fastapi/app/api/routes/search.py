@@ -13,9 +13,12 @@ from sqlalchemy.orm import Session
 from app.db.models.anime import Anime
 import httpx
 import db
+from dotenv import load_dotenv
+load_dotenv()
+import os
 
 
-API_KEY = "AQ.Ab8RN6KEYEKum_wy7SrvfSaPjfbsFMjRxWGBRFMCgNzR56oPWw"
+API_KEY = os.getenv("GEMINI_API_KEY")
 router = APIRouter(prefix="/anime", tags=["anime"])
 client= genai.Client(api_key=API_KEY)
 
