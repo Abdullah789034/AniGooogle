@@ -1,7 +1,9 @@
 import { GoogleGenAI } from '@google/genai';
+import dotenv from 'dotenv';
+dotenv.config();
 
 
-const GEMINI_API_KEY = "AQ.Ab8RN6KEYEKum_wy7SrvfSaPjfbsFMjRxWGBRFMCgNzR56oPWw"
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
 export const SearchController = {
