@@ -21,7 +21,7 @@ query ($search: String) {
 export const AnimeController={
     getUnderratedAnime: async(req,res) =>{
         try {
-            const data = await Anime.find({underrated_score:{$gt:0}}).sort({underrated_score:-1}).limit(10);
+            const data = await Anime.find({underrated_score:{$gt:0}}).sort({underrated_score:-1}).limit(100);
             res.status(200).json(data);
         } catch (error) {
             console.log("Error is:" + error);

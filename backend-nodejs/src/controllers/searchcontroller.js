@@ -22,6 +22,7 @@ export const SearchController = {
 
         }catch(error){
             console.log("Error is:" + error);
+            res.status(500).json({ message: 'Internal server error' });
         }
     }
 }
