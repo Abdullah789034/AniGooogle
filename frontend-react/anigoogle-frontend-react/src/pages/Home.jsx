@@ -4,6 +4,9 @@ import { useSearch } from "../hooks/useSearch";
 import { SearchResults } from "./SearchResults";
 import { UnderratedAnime } from "./UnderratedAnime";
 import { useNavigate } from "react-router-dom";
+import { AnimeSlider } from "../components/AnimeSlider";
+import { Footer } from "../components/Footer";
+import img from "../assets/img.png";
 
 export const Home = () => {
   const [query, setQuery] = useState("");
@@ -71,7 +74,7 @@ export const Home = () => {
         )}
 
         <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-purple-400/80 ml-4">
-          <img src="https://lh3.googleusercontent.com/a/default-user" alt="Profile" className="w-full h-full object-cover" />
+          <img src={img} alt="Profile" className="w-full h-full object-cover" />
         </div>
       </header>
 
@@ -81,7 +84,7 @@ export const Home = () => {
             <motion.div
               layoutId="app-logo"
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="text-[100px] leading-none tracking-[-7px] font-medium text-[#f1f3f4] mb-12 select-none"
+              className="text-[50px]  md:text-[100px] leading-none tracking-[-4px] font-medium text-[#f1f3f4] mb-12 select-none"
             >
               AniGoogle
             </motion.div>
@@ -105,7 +108,15 @@ export const Home = () => {
               >
                 Search
               </button>
+              <button
+                onClick={NavigatetoUnderrated}
+                className="h-12 px-5 rounded-full bg-gray-600 text-white font-medium hover:scale-105 transition-transform"
+              >
+                Underrated Anime
+              </button>
             </motion.div>
+
+            <AnimeSlider />
           </>
         )}
 
@@ -118,10 +129,6 @@ export const Home = () => {
               transition={{ duration: 0.3, delay: 0.15 }}
               className="w-full max-w-[800px]"
             >
-              <div className="flex gap-6 border-b border-[#3c4043] pb-2 mb-6 text-sm text-gray-400">
-                <span className="text-purple-400 font-medium border-b-2 border-purple-400 pb-2 -mb-2">All</span>
-                <span className="hover:text-white cursor-pointer">Underrated Only</span>
-              </div>
 
               <SearchResults
                 results={results}
@@ -133,6 +140,8 @@ export const Home = () => {
           )}
         </AnimatePresence>
       </main>
+      <div className="mt-20"><Footer className="fixed inset-x-0 bottom-0 mt-20" /></div>
     </div>
+    
   );
 };

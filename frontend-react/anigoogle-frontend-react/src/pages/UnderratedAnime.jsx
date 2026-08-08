@@ -89,7 +89,7 @@ export const UnderratedAnime = () => {
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
               >
                 {animeList.map((anime, index) => {
-                  const imageUrl = anime.image || anime.imageUrl || anime.coverImage || anime.poster;
+                  const imageUrl = anime.image || anime.imageUrl || anime.image_url || anime.poster;
 
                   return (
                     <motion.div

@@ -16,7 +16,7 @@ function App() {
         <Route path="/underrated" element={<UnderratedAnime />} />
       </Routes>
       </BrowserRouter>
-
+      
     </>
   )
 }
