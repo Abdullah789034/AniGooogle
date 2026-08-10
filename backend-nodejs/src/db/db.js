@@ -1,8 +1,9 @@
 import mongoose from 'mongoose';
+import dotenv from 'dotenv';
+dotenv.config();
 
 
-
-const mongoURI = process.env.VITE_MONGO_URI || 'mongodb://127.0.0.1:27017/AniGoogleDB';
+const mongoURI = process.env.VITE_MONGO_URI || "mongodb://127.0.0.1:27017/AniGoogleDB";
 export async function connectDB() {
     try {
         await mongoose.connect(mongoURI);
