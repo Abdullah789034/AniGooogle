@@ -6,7 +6,6 @@ import { UnderratedAnime } from "./UnderratedAnime";
 import { useNavigate } from "react-router-dom";
 import { AnimeSlider } from "../components/AnimeSlider";
 import { Footer } from "../components/Footer";
-import imgg from "../assets/img.png";
 
 export const Home = () => {
   const [query, setQuery] = useState("");
@@ -73,9 +72,9 @@ export const Home = () => {
           </div>
         )}
 
-        <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-purple-400/80 ml-4">
-          <img src={imgg} alt="Profile" className="w-full h-full object-cover" />
-        </div>
+        {/* <div className="w-9 h-9 rounded-full overflow-hidden border-2 border-purple-400/80 ml-4">
+          <img src='' alt="Profile" className="w-full h-full object-cover" />
+        </div> */}
       </header>
 
       <main className={`relative z-10 flex flex-col ${hasSearched ? "px-6 md:px-36 pt-4" : "items-center pt-[55px]"}`}>
