@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { AnimeSlider } from "../components/AnimeSlider";
 import { Footer } from "../components/Footer";
 
+//only 
 export const Home = () => {
   const [query, setQuery] = useState("");
   const { search, results, isLoading, isError, error } = useSearch();
