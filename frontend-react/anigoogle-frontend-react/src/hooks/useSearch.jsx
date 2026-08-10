@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { searchAnime } from '../services/searchService';
+import { searchAnime } from '../services/SearchService';
 
 export const useSearch = () => {
   const mutation = useMutation({

@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { fetchAnimeImage, saveAnimeResults } from "../services/animeService";
+import { fetchAnimeImage, saveAnimeResults } from "../services/AnimeService";
 
 const containerVariants = {
   hidden: { opacity: 0 },

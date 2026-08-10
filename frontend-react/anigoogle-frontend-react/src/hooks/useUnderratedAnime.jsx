@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { getUnderratedAnime } from '../services/animeService';
+import { getUnderratedAnime } from '../services/AnimeService';
 
 export const useUnderratedAnime = () => {
   return useQuery({
